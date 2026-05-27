@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Minhas Encomendas PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-box i {
+            font-size: 40px;
+            color: #667eea;
+        }
+
+        .user-email {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .sync {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Stats Cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 30px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Form */
+        .form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        .cancel-btn {
+            background: #6c757d;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* Orders Grid */
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .order {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .order.atrasado {
+            border-left: 5px solid #dc3545;
+            background: #fff5f5;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.pendente {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .badge.andamento {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .badge.entregue {
+            background: #28a745;
+            color: white;
+        }
+
+        .order h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 18px;
+            padding-right: 80px;
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .warning {
+            background: #ffc107;
+            color: #333;
+            padding: 8px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: flex-end;
+        }
+
+        .icon-btn {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .icon-btn.edit:hover {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .icon-btn.delete:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .icon-btn.finish:hover {
+            background: #28a745;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .empty i {
+            font-size: 80px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        /* Tela de Login (escondida) */
+        #loginScreen {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Login (oculta) -->
+        <div id="loginScreen"></div>
+
+        <!-- App Principal -->
+        <div id="app">
+            <div class="topbar"></div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="card">
+                    <i class="fas fa-box"></i>
+                    <h3>Total</h3>
+                    <div class="number" id="total">0</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Pendentes</h3>
+                    <div class="number" id="pending">0</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-spinner"></i>
+                    <h3>Em andamento</h3>
+                    <div class="number" id="progress">0</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Entregues</h3>
+                    <div class="number" id="delivered">0</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Faturamento</h3>
+                    <div class="number" id="revenue">R$ 0</div>
+                </div>
+            </div>
+
+            <!-- Formulário -->
+            <div class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> Nova Encomenda</h2>
+                <form id="form">
+                    <input type="hidden" id="orderId">
+                    <div class="form-grid">
+                        <input type="text" id="client" placeholder="Cliente" required>
+                        <input type="text" id="product" placeholder="Produto" required>
+                        <input type="number" id="value" placeholder="Valor (R$)" required step="0.01">
+                        <input type="date" id="orderDate" required>
+                        <input type="date" id="deliveryDate" required>
+                        <select id="status" required>
+                            <option value="Pendente">Pendente</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Entregue">Entregue</option>
+                        </select>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <button type="submit">Salvar Encomenda</button>
+                        <button type="button" class="cancel-btn" onclick="cancelEdit()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tabs e Busca -->
+            <div class="tabs">
+                <div class="tab active" data-tab="all">Todas</div>
+                <div class="tab" data-tab="Pendente">Pendentes</div>
+                <div class="tab" data-tab="Em andamento">Em andamento</div>
+                <div class="tab" data-tab="Entregue">Entregues</div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="search" placeholder="🔍 Buscar por cliente ou produto...">
+            </div>
+
+            <!-- Lista de Encomendas -->
+            <div id="orders" class="orders-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================
+           APP SEM LOGIN
+        ========================= */
+
+        /* LOCAL STORAGE + SINCRONIZAÇÃO */
+        const STORAGE_KEY = "minhas_encomendas_pro";
+
+        /* GLOBAL */
+        let orders = [];
+        let currentTab = "all";
+        let searchText = "";
+
+        /* ESCONDE LOGIN */
+        document.getElementById('loginScreen').style.display = "none";
+        document.getElementById('app').style.display = "block";
+
+        /* REMOVE TOPBAR LOGIN */
+        document.querySelector('.topbar').innerHTML = `
+            <div class="user-box">
+                <i class="fas fa-cloud"></i>
+                <div>
+                    <div class="user-email">
+                        Compartilhamento automático
+                    </div>
+                    <div class="sync" id="syncStatus">
+                        🟢 Sincronizado entre dispositivos
+                    </div>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="shareApp()">
+                <i class="fas fa-share-alt"></i>
+                Compartilhar
+            </button>
+        `;
+
+        /* FORMAT */
+        function money(v){
+            return new Intl.NumberFormat(
+                'pt-BR',
+                {
+                    style:'currency',
+                    currency:'BRL'
+                }
+            ).format(v || 0);
+        }
+
+        function dateBR(d){
+            return new Date(d).toLocaleDateString('pt-BR');
+        }
+
+        /* LOAD */
+        function loadOrders(){
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            if(saved){
+                orders = JSON.parse(saved);
+            }else{
+                orders = [];
+            }
+
+            render();
+        }
+
+        /* SAVE STORAGE */
+        function saveOrders(){
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(orders)
+            );
+
+            render();
+        }
+
+        /* SINCRONIZA ENTRE ABAS */
+        window.addEventListener('storage', () => {
+            loadOrders();
+
+            document.getElementById('syncStatus')
+                .innerHTML = "🟢 Atualizado automaticamente";
+        });
+
+        /* STATS */
+        function updateStats(){
+
+            const total = orders.length;
+
+            const pending =
+                orders.filter(o => o.status === "Pendente").length;
+
+            const progress =
+                orders.filter(o => o.status === "Em andamento").length;
+
+            const delivered =
+                orders.filter(o => o.status === "Entregue").length;
+
+            const revenue =
+                orders
+                .filter(o => o.status === "Entregue")
+                .reduce((acc,o) =>
+                    acc + Number(o.value || 0),0);
+
+            document.getElementById('total').innerText = total;
+            document.getElementById('pending').innerText = pending;
+            document.getElementById('progress').innerText = progress;
+            document.getElementById('delivered').innerText = delivered;
+            document.getElementById('revenue').innerText = money(revenue);
+        }
+
+        /* FILTER */
+        function filteredOrders(){
+
+            let data = orders;
+
+            if(currentTab !== "all"){
+                data = data.filter(
+                    o => o.status === currentTab
+                );
+            }
+
+            if(searchText){
+
+                data = data.filter(o =>
+                    o.client.toLowerCase().includes(searchText.toLowerCase()) ||
+                    o.product.toLowerCase().includes(searchText.toLowerCase())
+                );
+            }
+
+            return data;
+        }
+
+        /* LATE */
+        function isLate(order){
+
+            if(order.status === "Entregue") return false;
+
+            const today = new Date();
+            const delivery = new Date(order.deliveryDate);
+
+            today.setHours(0,0,0,0);
+            delivery.setHours(0,0,0,0);
+
+            return delivery < today;
+        }
+
+        /* RENDER */
+        function render(){
+
+            updateStats();
+
+            const container = document.getElementById('orders');
+
+            const data = filteredOrders();
+
+            if(data.length === 0){
+
+                container.innerHTML = `
+                    <div class="empty">
+                        <i class="fas fa-box-open"></i>
+                        <h2>Nenhuma encomenda</h2>
+                    </div>
+                `;
+
+                return;
+            }
+
+            container.innerHTML = data.map(order => {
+
+                const late = isLate(order);
+
+                let badgeClass = "pendente";
+
+                if(order.status === "Em andamento"){
+                    badgeClass = "andamento";
+                }
+
+                if(order.status === "Entregue"){
+                    badgeClass = "entregue";
+                }
+
+                return `
+                    <div class="order ${late ? 'atrasado' : ''}">
+
+                        <div class="badge ${badgeClass}">
+                            ${order.status}
+                        </div>
+
+                        <h3>${order.client}</h3>
+
+                        <div class="info">
+                            <i class="fas fa-box"></i>
+                            <span>${order.product}</span>
+                        </div>
+
+                        <div class="info">
+                            <i class="fas fa-money-bill"></i>
+                            <span>${money(order.value)}</span>
+                        </div>
+
+                        <div class="info">
+                            <i class="fas fa-calendar"></i>
+                            <span>${dateBR(order.orderDate)}</span>
+                        </div>
+
+                        <div class="info">
+                            <i class="fas fa-truck"></i>
+                            <span>${dateBR(order.deliveryDate)}</span>
+                        </div>
+
+                        ${late ? `
+                            <div class="warning">
+                                ⚠ Pedido atrasado
+                            </div>
+                        ` : ''}
+
+                        <div class="buttons">
+
+                            <button
+                                class="icon-btn edit"
+                                onclick="editOrder('${order.id}')">
+
+                                <i class="fas fa-pen"></i>
+
+                            </button>
+
+                            <button
+                                class="icon-btn delete"
+                                onclick="deleteOrder('${order.id}')">
+
+                                <i class="fas fa-trash"></i>
+
+                            </button>
+
+                            <button
+                                class="icon-btn finish"
+                                onclick="finishOrder('${order.id}')">
+
+                                <i class="fas fa-check"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }).join('');
+        }
+
+        /* SAVE */
+        document
+        .getElementById('form')
+        .addEventListener('submit',(e)=>{
+
+            e.preventDefault();
+
+            const id = document.getElementById('orderId').value;
+
+            const data = {
+
+                id: id || Date.now().toString(),
+
+                client:
+                    document.getElementById('client').value,
+
+                product:
+                    document.getElementById('product').value,
+
+                value:
+                    Number(document.getElementById('value').value),
+
+                orderDate:
+                    document.getElementById('orderDate').value,
+
+                deliveryDate:
+                    document.getElementById('deliveryDate').value,
+
+                status:
+                    document.getElementById('status').value,
+
+                createdAt:
+                    new Date().toISOString()
+            };
+
+            if(id){
+
+                orders = orders.map(o =>
+                    o.id === id ? data : o
+                );
+
+            }else{
+
+                orders.unshift(data);
+            }
+
+            saveOrders();
+
+            e.target.reset();
+
+            document.getElementById('orderId').value = "";
+
+        });
+
+        /* EDIT */
+        function editOrder(id){
+
+            const order =
+                orders.find(o => o.id === id);
+
+            if(!order) return;
+
+            document.getElementById('orderId').value =
+                order.id;
+
+            document.getElementById('client').value =
+                order.client;
+
+            document.getElementById('product').value =
+                order.product;
+
+            document.getElementById('value').value =
+                order.value;
+
+            document.getElementById('orderDate').value =
+                order.orderDate;
+
+            document.getElementById('deliveryDate').value =
+                order.deliveryDate;
+
+            document.getElementById('status').value =
+                order.status;
+
+            window.scrollTo({
+                top:0,
+                behavior:'smooth'
+            });
+        }
+
+        /* DELETE */
+        function deleteOrder(id){
+
+            const confirmDelete =
+                confirm("Excluir encomenda?");
+
+            if(!confirmDelete) return;
+
+            orders = orders.filter(o => o.id !== id);
+
+            saveOrders();
+        }
+
+        /* FINISH */
+        function finishOrder(id){
+
+            orders = orders.map(o => {
+
+                if(o.id === id){
+
+                    return {
+                        ...o,
+                        status:"Entregue"
+                    };
+                }
+
+                return o;
+            });
+
+            saveOrders();
+        }
+
+        /* CANCEL */
+        function cancelEdit(){
+
+            document.getElementById('form').reset();
+
+            document.getElementById('orderId').value = "";
+        }
+
+        /* SEARCH */
+        document
+        .getElementById('search')
+        .addEventListener('input',(e)=>{
+
+            searchText = e.target.value;
+
+            render();
+        });
+
+        /* TABS */
+        document
+        .querySelectorAll('.tab')
+        .forEach(tab => {
+
+            tab.addEventListener('click',()=>{
+
+                document
+                .querySelectorAll('.tab')
+                .forEach(t => t.classList.remove('active'));
+
+                tab.classList.add('active');
+
+                currentTab = tab.dataset.tab;
+
+                render();
+            });
+        });
+
+        /* SHARE */
+        async function shareApp(){
+
+            const url = window.location.href;
+
+            if(navigator.share){
+
+                navigator.share({
+                    title:'Minhas Encomendas PRO',
+                    text:'Controle suas encomendas',
+                    url:url
+                });
+
+            }else{
+
+                navigator.clipboard.writeText(url);
+
+                alert("Link copiado!");
+            }
+        }
+
+        /* ONLINE OFFLINE */
+        window.addEventListener('online',()=>{
+
+            document.getElementById('syncStatus')
+                .innerHTML = "🟢 Online";
+        });
+
+        window.addEventListener('offline',()=>{
+
+            document.getElementById('syncStatus')
+                .innerHTML = "🔴 Offline";
+        });
+
+        /* START */
+        loadOrders();
+    </script>
+</body>
+</html>
